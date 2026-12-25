@@ -1,7 +1,7 @@
 {
   "name": "nim-semantic-highlighting",
   "displayName": "Nim Semantic Highlighting",
-  "version": "0.1.0",
+  "version": "0.1.3",
   "description": "Color Nim identifiers by their role using nimsuggest semantic information.",
   "publisher": "wdgao",
   "license": "MIT",
@@ -58,7 +58,16 @@
           "description": "Executable name or absolute path to nimsuggest. The default also checks ~/.nimble/bin."
         }
       }
-    }
+    },
+    "grammars": [
+      {
+        "scopeName": "nim.identifierOverrides",
+        "injectTo": [
+          "source.nim"
+        ],
+        "path": "./syntaxes/identifiers.json"
+      }
+    ]
   },
   "scripts": {
     "test": "node --test",

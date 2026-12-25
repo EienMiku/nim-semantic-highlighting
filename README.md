@@ -10,7 +10,7 @@ proc width(range: Bounds): int =
   range.high - range.low
 ```
 
-Here, `range` is a parameter and `high` and `low` are properties. VS Code themes choose the colors for those semantic token types. The original TextMate scopes remain visible in the scope inspector.
+Here, `range` is a parameter and `high` and `low` are properties. VS Code themes choose the colors for those semantic token types. A TextMate injection gives bare `range` a neutral scope and uses keyword scopes for primitive types and `tuple`. For upright functions regardless of their spelling, set `"function:nim": { "italic": false }` in `editor.semanticTokenColorCustomizations.rules`. This overrides inherited italics without changing the function color.
 
 ## Getting started
 

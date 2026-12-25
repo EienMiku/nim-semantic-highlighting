@@ -1,0 +1,18 @@
+{
+  "scopeName": "nim.identifierOverrides",
+  "injectionSelector": "L:source.nim -comment -string",
+  "patterns": [
+    {
+      "match": "\\brange\\b(?!\\s*\\[)",
+      "name": "meta.identifier.nim"
+    },
+    {
+      "match": "\\b(?:u?int(?:8|16|32|64)?|float(?:32|64)?|bool|char|string|cstring|byte|cint)\\b",
+      "name": "keyword.other.primitive.nim"
+    },
+    {
+      "match": "\\btuple\\b",
+      "name": "keyword.other.tuple.nim"
+    }
+  ]
+}

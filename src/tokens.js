@@ -8,7 +8,8 @@ const kinds = {
   skProc: 'function', skFunc: 'function', skIterator: 'function',
   skConverter: 'function', skMethod: 'method', skMacro: 'macro', skTemplate: 'macro',
 };
-const legend = [...new Set(Object.values(kinds))];
+const primitiveTypes = new Set(['uint', 'uint8', 'uint16', 'uint32', 'uint64', 'int', 'int8', 'int16', 'int32', 'int64', 'cint', 'float', 'float32', 'float64', 'bool', 'string', 'auto', 'cstring', 'char', 'byte', 'tobject', 'typedesc', 'stmt', 'expr', 'any', 'untyped', 'typed']);
+const legend = [...new Set([...Object.values(kinds), 'keyword'])];
 
 function parseHighlights(reply) {
   const rows = new Map();
@@ -83,7 +84,7 @@ function tokensFor(text, reply) {
       if (word.test(value)) {
         const token = { line, start, length: value.length };
         if (symbol && symbol.size === Buffer.byteLength(value)) {
-          tokens.push({ ...token, type: symbol.type });
+          tokens.push({ ...token, type: symbol.type === 'type' && primitiveTypes.has(value) ? 'keyword' : symbol.type });
         } else if (parent?.role && parent.expectName) {
           parent.pending.push(token);
         }
