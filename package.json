@@ -1,0 +1,74 @@
+{
+  "name": "nim-semantic-highlighting",
+  "displayName": "Nim Semantic Highlighting",
+  "version": "0.1.0",
+  "description": "Color Nim identifiers by their role using nimsuggest semantic information.",
+  "publisher": "wdgao",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "keywords": [
+    "nim",
+    "nimsuggest",
+    "semantic tokens"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "Nimsuggest can execute Nim project configuration and macros."
+    },
+    "virtualWorkspaces": false
+  },
+  "activationEvents": [
+    "onLanguage:nim"
+  ],
+  "main": "./src/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "nim",
+        "aliases": [
+          "Nim"
+        ],
+        "extensions": [
+          ".nim",
+          ".nims"
+        ]
+      }
+    ],
+    "configuration": {
+      "title": "Nim Semantic Highlighting",
+      "properties": {
+        "nimSemanticHighlighting.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Provide semantic tokens for Nim documents."
+        },
+        "nimSemanticHighlighting.nimsuggestPath": {
+          "type": "string",
+          "default": "nimsuggest",
+          "scope": "machine",
+          "description": "Executable name or absolute path to nimsuggest. The default also checks ~/.nimble/bin."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test",
+    "package": "vsce package --allow-missing-repository --no-dependencies"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "4.1.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EienMiku/nim-semantic-highlighting.git"
+  }
+}
